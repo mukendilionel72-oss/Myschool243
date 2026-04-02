@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📱 API SchoolApp RDC - Documentation Mobile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #f8f9fc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #3454d1 0%, #1e3a8a 100%);
+            color: white;
+            padding: 40px 0;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(52, 84, 209, 0.3);
+        }
+        
+        header .container {
+            padding: 0 20px;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-right: 5px;
+        }
+        
+        .badge-blue {
+            background: #e8f0fe;
+            color: #3454d1;
+        }
+        
+        .badge-green {
+            background: #e3f9e5;
+            color: #0d9488;
+        }
+        
+        .base-url {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 10px;
+            display: inline-block;
+            margin: 15px 0;
+            font-family: monospace;
+            font-size: 1.2em;
+        }
+        
+        .endpoint {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-left: 5px solid #3454d1;
+            transition: transform 0.2s;
+        }
+        
+        .endpoint:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(52, 84, 209, 0.15);
+        }
+        
+        .endpoint h2 {
+            color: #3454d1;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .method {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin-right: 10px;
+        }
+        
+        .method-post {
+            background: #f0f9ff;
+            color: #0369a1;
+            border: 1px solid #bae6fd;
+        }
+        
+        .method-get {
+            background: #f0fdf4;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+        
+        .url {
+            font-family: monospace;
+            font-size: 1.1em;
+            background: #f1f5f9;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            display: inline-block;
+        }
+        
+        .auth-badge {
+            background: #fef9c3;
+            color: #854d0e;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: 600;
+            display: inline-block;
+            margin-left: 10px;
+        }
+        
+        pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9em;
+            margin: 15px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th {
+            background: #f1f5f9;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .note {
+            background: #fff7ed;
+            border-left: 5px solid #f97316;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .windev-section {
+            background: #e0f2fe;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>📱 API SchoolApp RDC</h1>
+            <p>Documentation complète pour l'application mobile Windev</p>
+            <div class="base-url">
+                🔗 Base URL: <strong>http://eecole.test/api</strong>
+            </div>
+            <div>
+                <span class="badge badge-blue">Version 1.0</span>
+                <span class="badge badge-green">Dernière mise à jour: 19/02/2026</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- SECTION AUTHENTIFICATION -->
+        <section>
+            <h2 style="font-size: 2em; margin-bottom: 20px;">🔐 Authentification</h2>
+            
+            <div class="endpoint">
+                <h2>Connexion élève</h2>
+                <div>
+                    <span class="method method-post">POST</span>
+                    <span class="url">/mobile/login</span>
+                </div>
+                
+                <h3 style="margin: 20px 0 10px;">📥 Corps de la requête (JSON)</h3>
+                <pre>{
+    "username": "eleve001",      // Nom d'utilisateur, email ou téléphone
+    "password": "123456",        // Mot de passe
+    "device_id": "ABC123XYZ"     // [Optionnel] Identifiant de l'appareil
+}</pre>
+
+                <h3 style="margin: 20px 0 10px;">📤 Réponse (Succès)</h3>
+                <pre>{
+    "success": true,
+    "message": "Connexion réussie",
+    "data": {
+        "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...",
+        "utilisateur": {
+            "id": 1,
+            "username": "eleve001",
+            "nom": "Jean Dupont"
+        },
+        "eleve": {
+            "id": 1,
+            "matricule": "EL-2024-001",
+            "classe": "3ème A"
+        }
+    }
+}</pre>
+
+                <h3 style="margin: 20px 0 10px;">❌ Réponse (Erreur)</h3>
+                <pre>{
+    "success": false,
+    "message": "Identifiants incorrects"
+}</pre>
+
+                <div class="note">
+                    <strong>📝 Note:</strong> Le token obtenu doit être inclus dans toutes les requêtes protégées via le header: 
+                    <code>Authorization: Bearer {token}</code>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <h2>Déconnexion</h2>
+                <div>
+                    <span class="method method-post">POST</span>
+                    <span class="url">/mobile/logout</span>
+                    <span class="auth-badge">🔒 Token requis</span>
+                </div>
+                
+                <h3 style="margin: 20px 0 10px;">📤 Réponse</h3>
+                <pre>{
+    "success": true,
+    "message": "Déconnexion réussie"
+}</pre>
+            </div>
+
+            <div class="endpoint">
+                <h2>Vérifier token</h2>
+                <div>
+                    <span class="method method-get">GET</span>
+                    <span class="url">/mobile/verify-token</span>
+                    <span class="auth-badge">🔒 Token requis</span>
+                </div>
+                
+                <h3 style="margin: 20px 0 10px;">📤 Réponse (Token valide)</h3>
+                <pre>{
+    "success": true,
+    "message": "Token valide",
+    "data": {
+        "user_id": 1,
+        "username": "eleve001",
+        "role": "ELEVE"
+    }
+}</pre>
+
+                <h3 style="margin: 20px 0 10px;">❌ Réponse (Token invalide)</h3>
+                <pre>{
+    "success": false,
+    "message": "Token invalide ou expiré"
+}</pre>
+            </div>
+        </section>
+
+        <!-- SECTION ÉLÈVE -->
+        <section style="margin-top: 50px;">
+            <h2 style="font-size: 2em; margin-bottom: 20px;">👤 Espace Élève</h2>
+            
+            <div class="endpoint">
+                <h2>Profil complet</h2>
+                <div>
+                    <span class="method method-get">GET</span>
+                    <span class="url">/mobile/profile</span>
+                    <span class="auth-badge">🔒 Token requis</span>
+                </div>
+                
+                <h3 style="margin: 20px 0 10px;">📤 Réponse</h3>
+                <pre>{
+    "success": true,
+    "data": {
+        "id": 1,
+        "matricule": "EL-2024-001",
+        "nom_complet": "Jean Dupont",
+        "date_naissance": "2010-05-15",
+        "lieu_naissance": "Kinshasa",
+        "sexe": "M",
+        "nationalite": "Congolaise",
+        "adresse": "12, Avenue de l'école, Gombe",
+        "telephone_urgence": "+243 812 345 678",
+        "photo": "http://eecole.test/storage/photos/jean.jpg",
+        "regime": "externe",
+        "statut": "actif",
+        "classe": {
+            "id": 5,
+            "nom": "3ème A",
+            "niveau": "3ème Humanités",
+            "section": "Scientifique",
+            "option": "Bio-Chimie",
+            "salle": "101"
+        },
+        "etablissement": {
+            "nom": "Complexe Scolaire de Démonstration",
+            "sigle": "CSD",
+            "telephone": "+243 123 456 789"
+        },
+        "parents": [
+            {
+                "nom": "Pierre Dupont",
+                "telephone": "+243 812 345 679",
+                "lien": "père"
+            }
+        ]
+    }
+}</pre>
+            </div>
+
+            <div class="endpoint">
+                <h2>Tableau de bord</h2>
+                <div>
+                    <span class="method method-get">GET</span>
+                    <span class="url">/mobile/dashboard</span>
+                    <span class="auth-badge">🔒 Token requis</span>
+                </div>
+                
+                <h3 style="margin: 20px 0 10px;">📤 Réponse</h3>
+                <pre>{
+    "success": true,
+    "data": {
+        "resume": {
+            "absences": {
+                "non_justifiees": 2,
+                "justifiees": 1,
+                "total": 3
+            },
+            "dernier_bulletin": {
+                "periode": "P2",
+                "pourcentage": 75.5,
+                "rang": 8,
+                "date": "2024-11-30"
+            },
+            "prochain_paiement": {
+                "montant": 50000,
+                "date": "2024-12-15",
+                "statut": "en_attente"
+            }
+        },
+        "notes_recentes": [
+            {
+                "matiere": "Mathématiques",
+                "valeur": 15.5,
+                "sur": 20,
+                "date": "2024-11-15"
+            }
+        ],
+        "periode_active": {
+            "nom": "P2",
+            "date_debut": "2024-10-16",
+            "date_fin": "2024-11-30"
+        }
+    }
+}</pre>
+            </div>
+
+            <div class="endpoint">
+                <h2>Notes</h2>
+                <div>
+                    <span class="method method-get">GET</span>
+                    <span class="url">/mobile/notes</span>
+                    <span class="auth-badge">🔒 Token requis</span>
+                </div>
+                <p><strong>Paramètres optionnels:</strong> ?periode_id=1</p>
+                
+                <h3 style="margin: 20px 0 10px;">📤 Réponse</h3>
+                <pre>{
+    "success": true,
+    "data": [
+        {
+            "matiere": "Mathématiques",
+            "code": "MATH",
+            "coefficient": 4,
+            "notes": [
+                {
+                    "valeur": 15.5,
+                    "sur": 20,
+                    "periode": "P2",
+                    "date": "2024-11-15",
+                    "type": "Devoir"
+                },
+                {
+                    "valeur": 14.0,
+                    "sur": 20,
+                    "periode": "P1",
+                    "date": "2024-10-10",
+                    "type": "Interrogation"
+                }
+            ]
+        },
+        {
+            "matiere": "Français",
+            "code": "FRAN",
+            "coefficient": 4,
+            "notes": [
+                {
+                    "valeur": 16.0,
+                    "sur": 20,
+                    "periode": "P2",
+                    "date": "2024-11-14"
+                }
+            ]
+        }
+    ]
+}</pre>
+            </div>
+
+            <div class="endpoint">
+                <h2>Emploi du temps</h2>
+                <div>
+                    <span class="method method-get">GET</span>
+                    <span class="url">/mobile/emploi-du-temps</span>
+                    <span class="auth-badge">🔒 Token requis</span>
+                </div>
+                
+                <h3 style="margin: 20px 0 10px;">📤 Réponse</h3>
+                <pre>{
+    "success": true,
+    "data": {
+        "lundi": [
+            {"heure": "08:00-10:00", "matiere": "Mathématiques", "salle": "101", "enseignant": "M. Kabongo"},
+            {"heure": "10:00-12:00", "matiere": "Français", "salle": "102", "enseignant": "Mme. Mbala"}
+        ],
+        "mardi": [
+            {"heure": "08:00-10:00", "matiere": "Physique", "salle": "103", "enseignant": "M. Tshibangu"}
+        ],
+        "mercredi": [],
+        "jeudi": [
+            {"heure": "10:00-12:00", "matiere": "Chimie", "salle": "104", "enseignant": "Mme. Ngoie"}
+        ],
+        "vendredi": [
+            {"heure": "08:00-10:00", "matiere": "Anglais", "salle": "105", "enseignant": "M. Ilunga"}
+        ],
+        "samedi": []
+    }
+}</pre>
+            </div>
+
+            <div class="endpoint">
+                <h2>Paiements</h2>
+                <div>
+                    <span class="method method-get">GET</span>
+                    <span class="url">/mobile/paiements</span>
+                    <span class="auth-badge">🔒 Token requis</span>
+                </div>
+                
+                <h3 style="margin: 20px 0 10px;">📤 Réponse</h3>
+                <pre>{
+    "success": true,
+    "data": {
+        "resume": {
+            "total_paye": 150000,
+            "total_du": 200000,
+            "solde": 50000
+        },
+        "historique": [
+            {
+                "date": "2024-09-15",
+                "libelle": "Minerval 1er trimestre",
+                "montant": 50000,
+                "devise": "CDF",
+                "mode": "mobile_money",
+                "statut": "payé",
+                "reference": "TRX123456"
+            },
+            {
+                "date": "2024-10-15",
+                "libelle": "Minerval 1er trimestre",
+                "montant": 50000,
+                "devise": "CDF",
+                "mode": "cash",
+                "statut": "payé",
+                "reference": "TRX123457"
+            }
+        ]
+    }
+}</pre>
+            </div>
+
+            <div class="endpoint">
+                <h2>Absences</h2>
+                <div>
+                    <span class="method method-get">GET</span>
+                    <span class="url">/mobile/absences</span>
+                    <span class="auth-badge">🔒 Token requis</span>
+                </div>
+                
+                <h3 style="margin: 20px 0 10px;">📤 Réponse</h3>
+                <pre>{
+    "success": true,
+    "data": {
+        "liste": [
+            {
+                "date": "2024-10-10",
+                "matiere": "Mathématiques",
+                "periode": "matin",
+                "justifiee": false,
+                "motif": null
+            },
+            {
+                "date": "2024-10-12",
+                "matiere": "Français",
+                "periode": "après-midi",
+                "justifiee": true,
+                "motif": "Certificat médical"
+            }
+        ],
+        "statistiques": {
+            "total": 2,
+            "justifiees": 1,
+            "non_justifiees": 1
+        }
+    }
+}</pre>
+            </div>
+
+            <div class="endpoint">
+                <h2>Bulletins</h2>
+                <div>
+                    <span class="method method-get">GET</span>
+                    <span class="url">/mobile/bulletins</span>
+                    <span class="auth-badge">🔒 Token requis</span>
+                </div>
+                
+                <h3 style="margin: 20px 0 10px;">📤 Réponse</h3>
+                <pre>{
+    "success": true,
+    "data": [
+        {
+            "id": 1,
+            "numero": "BULL-2024-001",
+            "periode": "P1",
+            "date_edition": "2024-10-20",
+            "total_points": 245,
+            "total_maxima": 300,
+            "pourcentage": 81.67,
+            "rang": 8,
+            "pdf_url": "http://eecole.test/storage/bulletins/bull-2024-001.pdf"
+        },
+        {
+            "id": 2,
+            "numero": "BULL-2024-002",
+            "periode": "P2",
+            "date_edition": "2024-12-05",
+            "total_points": 258,
+            "total_maxima": 300,
+            "pourcentage": 86.00,
+            "rang": 5,
+            "pdf_url": "http://eecole.test/storage/bulletins/bull-2024-002.pdf"
+        }
+    ]
+}</pre>
+            </div>
+        </section>
+
+        <!-- SECTION GESTION DE COMPTE -->
+        <section style="margin-top: 50px;">
+            <h2 style="font-size: 2em; margin-bottom: 20px;">⚙️ Gestion du compte</h2>
+            
+            <div class="endpoint">
+                <h2>Changer mot de passe</h2>
+                <div>
+                    <span class="method method-post">POST</span>
+                    <span class="url">/mobile/change-password</span>
+                    <span class="auth-badge">🔒 Token requis</span>
+                </div>
+                
+                <h3 style="margin: 20px 0 10px;">📥 Corps de la requête</h3>
+                <pre>{
+    "old_password": "123456",
+    "new_password": "nouveau123",
+    "confirm_password": "nouveau123"
+}</pre>
+
+                <h3 style="margin: 20px 0 10px;">📤 Réponse (Succès)</h3>
+                <pre>{
+    "success": true,
+    "message": "Mot de passe modifié avec succès"
+}</pre>
+
+                <h3 style="margin: 20px 0 10px;">❌ Réponse (Erreur)</h3>
+                <pre>{
+    "success": false,
+    "message": "Ancien mot de passe incorrect"
+}</pre>
+            </div>
+
+            <div class="endpoint">
+                <h2>Mot de passe oublié</h2>
+                <div>
+                    <span class="method method-post">POST</span>
+                    <span class="url">/mobile/forgot-password</span>
+                </div>
+                
+                <h3 style="margin: 20px 0 10px;">📥 Corps de la requête</h3>
+                <pre>{
+    "email": "jean.dupont@email.com",
+    "telephone": "+243812345678"
+}</pre>
+
+                <h3 style="margin: 20px 0 10px;">📤 Réponse</h3>
+                <pre>{
+    "success": true,
+    "message": "Instructions envoyées",
+    "reset_token": "abc123xyz..." // Pour test uniquement
+}</pre>
+            </div>
+        </section>
+
+        <!-- SECTION POUR WINDEV MOBILE -->
+        <section class="windev-section">
+            <h2 style="font-size: 1.8em; margin-bottom: 20px;">📱 Intégration Windev Mobile</h2>
+            
+            <h3>1. Connexion</h3>
+            <pre style="background: #1e293b; color: #fff;">
+PROCEDURE Connexion()
+
+sRequete = JSONStringify([
+    "username": "eleve001",
+    "password": "123456"
+])
+
+Req est une httpRequête
+Req.URL = "http://eecole.test/api/mobile/login"
+Req.Méthode = httpPOST
+Req.ContentType = "application/json"
+Req.Contenu = sRequete
+
+Réponse = HTTPEnvoie(Req)
+
+SI Réponse.CodeEtat = 200 ALORS
+    VariantRep = JSONVersVariant(Réponse.Contenu)
+    gsToken = VariantRep.data.token
+    Info("Connecté !")
+FIN</pre>
+
+            <h3>2. Appel protégé (avec token)</h3>
+            <pre style="background: #1e293b; color: #fff;">
+PROCEDURE GetProfile()
+
+Req est une httpRequête
+Req.URL = "http://eecole.test/api/mobile/profile"
+Req.Méthode = httpGET
+Req..EnTête["Authorization"] = "Bearer " + gsToken
+
+Réponse = HTTPEnvoie(Req)
+
+SI Réponse.CodeEtat = 200 ALORS
+    // Traiter la réponse
+FIN</pre>
+
+            <h3>3. Gestion des erreurs</h3>
+            <pre style="background: #1e293b; color: #fff;">
+SELON Réponse.CodeEtat
+    CAS 200 : // Succès
+    CAS 401 : // Token expiré - Reconnecter
+        OuvreFenêtre(FEN_Connexion)
+    CAS 403 : // Accès interdit
+    CAS 404 : // Non trouvé
+    CAS 422 : // Données invalides
+    AUTRE CAS
+        Erreur("Erreur " + Réponse.CodeEtat)
+FIN</pre>
+        </section>
+
+        <!-- TABLEAU DES CODES D'ERREUR -->
+        <section style="margin-top: 50px;">
+            <h2 style="font-size: 1.8em; margin-bottom: 20px;">📊 Codes de réponse HTTP</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Description</th>
+                        <th>Action recommandée</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>200</strong></td>
+                        <td>Succès</td>
+                        <td>Traiter les données</td>
+                    </tr>
+                    <tr>
+                        <td><strong>201</strong></td>
+                        <td>Créé avec succès</td>
+                        <td>Confirmation</td>
+                    </tr>
+                    <tr>
+                        <td><strong>400</strong></td>
+                        <td>Requête invalide</td>
+                        <td>Vérifier les paramètres</td>
+                    </tr>
+                    <tr>
+                        <td><strong>401</strong></td>
+                        <td>Non authentifié</td>
+                        <td>Rediriger vers login</td>
+                    </tr>
+                    <tr>
+                        <td><strong>403</strong></td>
+                        <td>Accès interdit</td>
+                        <td>Afficher message</td>
+                    </tr>
+                    <tr>
+                        <td><strong>404</strong></td>
+                        <td>Ressource non trouvée</td>
+                        <td>Vérifier l'URL</td>
+                    </tr>
+                    <tr>
+                        <td><strong>422</strong></td>
+                        <td>Données invalides</td>
+                        <td>Afficher les erreurs</td>
+                    </tr>
+                    <tr>
+                        <td><strong>500</strong></td>
+                        <td>Erreur serveur</td>
+                        <td>Réessayer plus tard</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- NOTE SUR L'AUTHENTIFICATION -->
+        <div class="note" style="margin-top: 40px;">
+            <strong>🔐 Authentification Bearer Token</strong>
+            <p style="margin-top: 10px;">
+                Tous les endpoints protégés nécessitent un token valide dans le header :
+            </p>
+            <pre style="margin: 10px 0;">Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...</pre>
+            <p>
+                Le token expire après <strong>24 heures</strong> d'inactivité. 
+                Utilisez <code>/mobile/verify-token</code> pour vérifier sa validité.
+            </p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>📱 API SchoolApp RDC - Version 1.0 - Pour application mobile Windev</p>
+        <p>© 2026 - Tous droits réservés</p>
+    </footer>
+</body>
+</html>
